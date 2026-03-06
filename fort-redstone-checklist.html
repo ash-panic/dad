@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fort Redstone — Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0b08;
+    --panel: #13110d;
+    --border: #2a2218;
+    --amber: #d4820a;
+    --amber-bright: #f0a830;
+    --amber-dim: #6b4108;
+    --red: #c0392b;
+    --red-bright: #e74c3c;
+    --green: #27ae60;
+    --green-bright: #2ecc71;
+    --text: #c8b89a;
+    --text-dim: #5a4a30;
+    --blood: #8b1a1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+  }
+
+  .container { max-width: 740px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    margin-bottom: 36px;
+    padding: 24px 24px 20px;
+    border: 1px solid var(--amber-dim);
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blood), var(--amber), var(--blood));
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .skull { font-size: 40px; line-height: 1; opacity: 0.6; }
+
+  .header-text { flex: 1; }
+
+  .tag {
+    font-size: 10px;
+    color: var(--amber-dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--amber-bright);
+    letter-spacing: 3px;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(212,130,10,0.4);
+  }
+
+  .subtitle {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  .warning-box {
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid var(--blood);
+    background: rgba(139,26,26,0.1);
+    font-size: 11px;
+    color: #c87070;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+  }
+
+  /* PROGRESS */
+  .progress-wrap { margin-bottom: 28px; }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber-dim), var(--amber-bright));
+    width: 0%;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 6px var(--amber);
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 22px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  .section-icon { font-size: 16px; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  .section-count {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .section-body {
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* ITEMS */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(42,34,24,0.6);
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: rgba(212,130,10,0.04); }
+  .item.done { opacity: 0.4; }
+  .item.done .item-text { text-decoration: line-through; }
+
+  .checkbox {
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--amber-dim);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .item.done .checkbox {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+
+  .checkmark { display: none; color: #000; font-size: 10px; font-weight: bold; }
+  .item.done .checkmark { display: block; }
+
+  .item-content { flex: 1; min-width: 0; }
+
+  .item-text {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .item-note {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .badge-must { color: var(--red-bright); border: 1px solid rgba(231,76,60,0.35); background: rgba(231,76,60,0.08); }
+  .badge-rec  { color: var(--amber-bright); border: 1px solid rgba(212,130,10,0.35); background: rgba(212,130,10,0.08); }
+  .badge-tip  { color: var(--green-bright); border: 1px solid rgba(46,204,113,0.25); background: rgba(46,204,113,0.06); }
+
+  /* PLAYER SPLIT */
+  .player-tag {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 1px;
+    margin-right: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    vertical-align: middle;
+  }
+  .p1 { background: rgba(52,152,219,0.15); color: #5dade2; border: 1px solid rgba(52,152,219,0.3); }
+  .p2 { background: rgba(155,89,182,0.15); color: #af7ac5; border: 1px solid rgba(155,89,182,0.3); }
+  .both { background: rgba(212,130,10,0.1); color: var(--amber); border: 1px solid rgba(212,130,10,0.25); }
+
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    display: block;
+    margin: 28px auto 0;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover { border-color: var(--blood); color: var(--red-bright); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 6px 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="header-text">
+        <div class="tag">// missão de alto risco</div>
+        <h1>FORT REDSTONE</h1>
+        <div class="subtitle">checklist de preparação · 2 jogadores · noroeste de rosewood</div>
+      </div>
+      <div class="skull">💀</div>
+    </div>
+    <div class="warning-box">
+      ⚠ fort redstone tem densidade alta de zumbis com foco em áreas internas e subterrâneas. com 2 dias de servidor vocês provavelmente ainda estão subequipados. leia cada item antes de ir.
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>preparação</span>
+      <span id="progressLabel">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="checklist"></div>
+
+  <button class="reset-btn" onclick="resetAll()">[ RESETAR CHECKLIST ]</button>
+</div>
+
+<script>
+const P1 = '<span class="player-tag p1">J1</span>';
+const P2 = '<span class="player-tag p2">J2</span>';
+const BOTH = '<span class="player-tag both">AMBOS</span>';
+
+const sections = [
+  {
+    icon: "🩺",
+    title: "Saúde & Sobrevivência",
+    items: [
+      { text: `${BOTH} Pelo menos 8 bandagens cada`, note: "Fort Redstone é grande — ferimentos em campo longe da base matam", badge: "must" },
+      { text: `${BOTH} Desinfetante ou álcool + agulha e linha`, note: "Lacerações profundas precisam de sutura. Não vai faltar.", badge: "must" },
+      { text: `${BOTH} Analgésicos e antibióticos (pelo menos 5 de cada)`, note: "Infecção em missão longa é morte certa sem antibiótico", badge: "must" },
+      { text: `${BOTH} Comida pra pelo menos 3 dias no inventário`, note: "Não dá pra sair pra buscar comida no meio do fort", badge: "rec" },
+      { text: `${BOTH} Garrafas d'água cheias (2+ cada)`, badge: "rec" },
+    ]
+  },
+  {
+    icon: "🪖",
+    title: "Equipamento & Armadura",
+    items: [
+      { text: `${BOTH} Roupa com cobertura máxima possível`, note: "Jaqueta de couro ou casaco militar + calça grossa. Camadas protegem de mordida.", badge: "must" },
+      { text: `${BOTH} Luvas e capacete/chapéu resistente`, note: "Mãos e cabeça são os pontos mais vulneráveis em horda", badge: "must" },
+      { text: `${P1} Arma de fogo com pelo menos 150 balas`, note: "Pra controle de horda. Espingarda ou rifle são ideais no fort", badge: "rec" },
+      { text: `${P2} Backup de arma branca resistente`, note: "Machado, marreta ou lança — quando acabar a munição", badge: "must" },
+      { text: `${BOTH} Mochila grande (militar se possível)`, note: "Vai precisar de espaço pra loot militar pesado", badge: "rec" },
+      { text: `${BOTH} Lanterna com pilhas extras`, note: "As áreas internas e subterrâneas são escuras", badge: "must" },
+    ]
+  },
+  {
+    icon: "🗺️",
+    title: "Navegação & Logística",
+    items: [
+      { text: `${BOTH} Marcar a localização do fort no mapa`, note: "Fica a noroeste de Rosewood. Confirmar no mapa do jogo antes de sair", badge: "must" },
+      { text: `${BOTH} Definir um ponto de encontro caso se separem`, note: "No caos do fort é fácil perder o parceiro", badge: "must" },
+      { text: "Ter um carro com tanque cheio parked fora do fort", note: "Fuga rápida é essencial se a situação sair do controle", badge: "must" },
+      { text: "Levar galão de gasolina extra no porta-malas", note: "O fort é longe — não estrague a run por falta de combustível", badge: "rec" },
+      { text: "Combinar sinal de retirada (ex: 2 tiros pro ar = saída imediata)", badge: "tip" },
+    ]
+  },
+  {
+    icon: "⚔️",
+    title: "Tática de Entrada",
+    items: [
+      { text: "Não entrar pelos portões principais de frente", note: "A concentração de zumbis na entrada é a maior. Cercar e entrar pela lateral.", badge: "must" },
+      { text: "Limpar por setor — não explorar tudo de uma vez", note: "Barracas → perímetro → armazéns → subterrâneo (por último)", badge: "must" },
+      { text: "Um jogador atrai, outro elimina (táca de distração)", note: "Divide o aggro da horda e evita ser cercado", badge: "rec" },
+      { text: "Não atirar sem necessidade — usar arma branca sempre que possível", note: "Tiros atraem zumbis de outras alas. Fort tem acústica terrível.", badge: "must" },
+      { text: "Deixar saída desobstruída antes de entrar em cada edifício", note: "Porta de saída sempre identificada antes de adentrar", badge: "rec" },
+    ]
+  },
+  {
+    icon: "🎯",
+    title: "Skills Recomendadas (checar antes)",
+    items: [
+      { text: `${BOTH} Aiming nível 3+ pra quem vai usar arma de fogo`, note: "Abaixo disso desperdiça munição demais em horda grande", badge: "rec" },
+      { text: `${P1} Ou ${P2} Mechanic/Carpentry 2+ pra reparar itens no campo`, badge: "tip" },
+      { text: `${BOTH} Sneaking 2+ — reduz muito o aggro ao navegar internamente`, badge: "rec" },
+      { text: `${BOTH} First Aid 2+ — curar no campo sem desperdiçar suprimento`, badge: "rec" },
+    ]
+  },
+  {
+    icon: "📦",
+    title: "Loot Prioritário no Fort",
+    items: [
+      { text: "Armazéns militares — caixas USAF têm loot de arma e munição pesada", badge: "tip" },
+      { text: "Barracas — uniformes militares, coletes, equipamento de proteção", badge: "tip" },
+      { text: "Motor pool (área de veículos) — peças, galões, veículos militares", badge: "tip" },
+      { text: "Área subterrânea — maior concentração de loot raro, mas mais perigosa", note: "Deixar pro final quando já tiverem munição e vida ok", badge: "tip" },
+    ]
+  }
+];
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('pz-fort-checklist') || '{}');
+  const container = document.getElementById('checklist');
+  container.innerHTML = '';
+
+  sections.forEach((section, si) => {
+    const total = section.items.length;
+    const done = section.items.filter((_, ii) => saved[`${si}-${ii}`]).length;
+
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.innerHTML = `
+      <div class="section-header">
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.title}</span>
+        <span class="section-count">${done}/${total}</span>
+      </div>
+      <div class="section-body"></div>
+    `;
+
+    const body = div.querySelector('.section-body');
+    section.items.forEach((item, ii) => {
+      const key = `${si}-${ii}`;
+      const isDone = !!saved[key];
+      const el = document.createElement('div');
+      el.className = 'item' + (isDone ? ' done' : '');
+
+      const badgeMap = { must: 'CRÍTICO', rec: 'RECOMENDADO', tip: 'LOOT' };
+      const badgeHtml = item.badge
+        ? `<span class="badge badge-${item.badge}">${badgeMap[item.badge]}</span>`
+        : '';
+
+      el.innerHTML = `
+        <div class="checkbox"><span class="checkmark">✓</span></div>
+        <div class="item-content">
+          <div class="item-text">${item.text}</div>
+          ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+        </div>
+        ${badgeHtml}
+      `;
+      el.addEventListener('click', () => toggle(key));
+      body.appendChild(el);
+    });
+
+    container.appendChild(div);
+  });
+
+  updateProgress(saved);
+}
+
+function toggle(key) {
+  const saved = JSON.parse(localStorage.getItem('pz-fort-checklist') || '{}');
+  saved[key] = !saved[key];
+  localStorage.setItem('pz-fort-checklist', JSON.stringify(saved));
+  renderChecklist();
+}
+
+function resetAll() {
+  localStorage.removeItem('pz-fort-checklist');
+  renderChecklist();
+}
+
+function updateProgress(saved) {
+  const total = sections.reduce((a, s) => a + s.items.length, 0);
+  const done = Object.values(saved).filter(Boolean).length;
+  const pct = total > 0 ? (done / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} / ${total}`;
+}
+
+renderChecklist();
+</script>
+</body>
+</html>
